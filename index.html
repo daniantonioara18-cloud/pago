@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pago Gimnasio</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .card {
+      background: white;
+      max-width: 420px;
+      margin: auto;
+      padding: 25px;
+      border-radius: 18px;
+      box-shadow: 0 4px 15px #0002;
+    }
+
+    img {
+      max-width: 180px;
+      margin-bottom: 15px;
+    }
+
+    .datos {
+      text-align: left;
+      background: #f1f1f1;
+      padding: 15px;
+      border-radius: 12px;
+      margin: 20px 0;
+      line-height: 1.7;
+    }
+
+    button {
+      width: 100%;
+      padding: 15px;
+      border: 0;
+      border-radius: 12px;
+      background: #111;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+    }
+
+    .ok {
+      margin-top: 12px;
+      color: green;
+      font-weight: bold;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <img src="josehym.jpg" alt="Logo Gimnasio">
+
+    <h2>Datos de transferencia</h2>
+
+    <div class="datos" id="datos">
+Banco: Banco Estado<br>
+Tipo de cuenta: Cuenta RUT<br>
+Nombre: José Escobar Flores<br>
+RUT: 13.948.226-3<br>
+Cuenta: 139482263
+    </div>
+
+    <button onclick="copiarDatos()">Copiar datos bancarios</button>
+
+    <div class="ok" id="ok">Datos copiados ✅</div>
+  </div>
+
+  <script>
+    function copiarDatos() {
+      const texto = `Banco: Banco Estado
+Tipo de cuenta: Cuenta RUT
+Nombre: José Escobar Flores
+RUT: 13.948.226-3
+Cuenta: 139482263`;
+
+      navigator.clipboard.writeText(texto).then(() => {
+        document.getElementById('ok').style.display = 'block';
+      });
+    }
+  </script>
+
+</body>
+</html>
